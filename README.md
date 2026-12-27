@@ -30,6 +30,8 @@
 
 - 🔗 **frpc（内网穿透）**：集成了 frp 客户端，支持自定义配置，实现内网设备的远程访问。
 
+- ⬆️ **固件在线更新检测（ghfu）**：内置 [luci-app-ghfu](https://github.com/smallprogram/openwrt-ghfu)，已预置检测本仓库 Releases，在网页端即可一键检查新版本、下载并升级（默认保留配置），无需手动刷机。
+
 - 🔐 **WireGuard（VPN）**：集成 WireGuard 内核模块、`wg` 命令行工具及 LuCI 管理界面，可快速搭建高性能加密隧道。
 
 - 🕸️ **ZeroTier（异地组网）**：内置 ZeroTier 客户端及 LuCI 界面，加入虚拟网络即可实现异地设备互联。
