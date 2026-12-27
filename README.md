@@ -24,7 +24,7 @@
 
 - 🎨 **默认主题优化**：将默认相对基础的 Bootstrap 主题直接替换为更现代、美观的 **Argon** 主题。
 
-- 🛡️ **DNS 增强机制**：移除了原生的 mosdns 及 geo 数据包，重新集成了 [sbwml 维护的 mosdns v5](https://github.com/sbwml/luci-app-mosdns) 以及更完善的geoip2数据库，预置个人优化的配置文件，解决 DNS 污染兼顾国内直连速度。
+- 🛡️ **DNS 增强机制**：集成 [SmartDNS](https://github.com/pymumu/smartdns)（`smartdns` + `luci-app-smartdns`）与增强版 `dnsmasq-full`，支持多上游 DNS 并行查询与测速优选，解决 DNS 污染并兼顾国内直连解析速度。
 
 - 🌐 **本地化与小优化**：拉取最新的中文化默认设定包，固件名称编译时自动打上时间戳前缀，方便版本控制。
 
