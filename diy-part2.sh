@@ -62,6 +62,12 @@ mv package/easytier-src/easytier package/easytier
 mv package/easytier-src/luci-app-easytier package/luci-app-easytier
 rm -rf package/easytier-src
 
+# 集成 GitHub Releases 固件更新检测插件 ghfu（默认仓库在 files/etc/config/ghfu 预置）。
+rm -rf package/ghfu-src package/luci-app-ghfu
+git clone --depth=1 https://github.com/smallprogram/openwrt-ghfu.git package/ghfu-src
+mv package/ghfu-src/luci-app-ghfu package/luci-app-ghfu
+rm -rf package/ghfu-src
+
 # 提前校验关键插件目录，便于上游目录结构变化时尽早失败。
 for dir in \
   package/openclash/luci-app-openclash \
@@ -74,7 +80,8 @@ for dir in \
   package/taskplan/luci-app-taskplan \
   package/timecontrol/luci-app-timecontrol \
   package/easytier \
-  package/luci-app-easytier; do
+  package/luci-app-easytier \
+  package/luci-app-ghfu; do
   if [ ! -d "$dir" ]; then
     echo "Missing expected package directory: $dir"
     exit 1
