@@ -88,6 +88,38 @@ df -h /overlay
 du -ah /usr/bin /usr/sbin /usr/lib | sort -rh | head -20
 ```
 
+## 🛣️ 国内外分流（PBR + WireGuard）
+
+固件已集成官方源 `pbr` + `luci-app-pbr`（含中文界面），并预置了：
+
+- `/etc/config/pbr`：已启用；两条策略依次为「国内 IP → `wan`」「其余流量 → `wg0`」；`strict_enforcement='0'`（WG 未连上时国外流量不会断网）。
+- `/etc/pbr/china_ipv4.txt`：预置 4302 条中国大陆 IPv4 网段，开机即用，不依赖联网拉取。
+
+### 使用步骤
+
+1. 在「网络 → 接口」建好 WireGuard 客户端接口，`AllowedIPs` 填 `0.0.0.0/0`，但**务必取消勾选「Route Allowed IPs」**（高级设置里）——否则 WG 会往主表写入默认路由，抢走全部流量，分流失效。
+2. 「防火墙 → 区域 → `wan` → 覆盖的网络」勾选你的 WG 接口（如 `wg0`），否则国外流量无法转发。
+3. 如果你的 WG 接口名不是 `wg0`，在「服务 → Policy Based Routing」把 `Other traffic via WG` 策略的接口改为实际名称，或编辑 `/etc/config/pbr` 后执行 `/etc/init.d/pbr restart`。
+4. DNS 建议配合分流：国内域名用国内 DNS、国外域名用 WG 对端 DNS（可用已集成的 SmartDNS / chinadns-ng 配置双上游），否则「国外域名解析到国内 CDN IP」会导致分流不准。
+
+### 更新国内 IP 表与验证
+
+```sh
+# 更新国内 IPv4 网段列表并重载 pbr
+curl -fsSL https://ispip.clang.cn/all_cn.txt -o /etc/pbr/china_ipv4.txt
+/etc/init.d/pbr restart
+
+# 查看策略路由与 nft 规则
+ip rule
+nft list ruleset | grep -i pbr
+
+# 分别测试国内/国外出口 IP
+curl -4 https://myip.ipip.net
+curl -4 https://ipinfo.io/ip
+```
+
+如需防止 WG 断开时国外流量泄漏到国内出口，把 `/etc/config/pbr` 中 `strict_enforcement` 改为 `'1'` 即可（kill switch）。
+
 ## 🚀 自动编译策略
 
 系统设置了十分灵活的自动化编译机制：
