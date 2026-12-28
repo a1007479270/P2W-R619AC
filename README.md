@@ -34,7 +34,7 @@
 
 - 🔐 **WireGuard（VPN）**：集成 WireGuard 内核模块、`wg` 命令行工具及 LuCI 管理界面，可快速搭建高性能加密隧道。
 
-- 🕸️ **ZeroTier（异地组网）**：内置 ZeroTier 客户端及 LuCI 界面，加入虚拟网络即可实现异地设备互联。
+- 🧣 **Tailscale（异地组网）**：内置 Tailscale 客户端及 LuCI 管理界面，基于 WireGuard 的零配置组网，登录账号即可实现异地设备互联与 ACL 访问控制。
 
 - ⚡ **EasyTier（异地组网）**：集成 EasyTier 官方客户端及 LuCI 界面，支持去中心化 P2P 组网、内网穿透与多链路自动择优。
 
