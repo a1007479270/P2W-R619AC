@@ -1,4 +1,4 @@
-﻿#!/bin/bash
+#!/bin/bash
 #
 # Copyright (c) 2019-2020 P3TERX <https://p3terx.com>
 #
@@ -63,10 +63,13 @@ mv package/easytier-src/luci-app-easytier package/luci-app-easytier
 rm -rf package/easytier-src
 
 # 集成 Tailscale LuCI 管理界面（tailscale 本体使用 ImmortalWrt 官方源，清理第三方 feed 同名面板避免冲突）。
+# asvow/luci-app-tailscale 自带 /etc/config/tailscale 和 /etc/init.d/tailscale，会与官方 tailscale 包的文件冲突，
+# 按该面板 README 的做法删掉官方包里的同名配置和启动脚本，改由面板接管启动和配置。
 rm -rf feeds/kenzo/luci-app-tailscale feeds/small/luci-app-tailscale
 rm -rf package/feeds/kenzo/luci-app-tailscale package/feeds/small/luci-app-tailscale
 rm -rf package/luci-app-tailscale
 git clone --depth=1 https://github.com/asvow/luci-app-tailscale.git package/luci-app-tailscale
+sed -i '/\/etc\/init\.d\/tailscale/d;/\/etc\/config\/tailscale/d;' feeds/packages/net/tailscale/Makefile
 
 # 集成 GitHub Releases 固件更新检测插件 ghfu（默认仓库在 files/etc/config/ghfu 预置）。
 rm -rf package/ghfu-src package/luci-app-ghfu
