@@ -8,4 +8,4 @@ config easytier
 	option webbin '/usr/bin/easytier-web'
 	option network_name 'a1007479270'
 	option network_secret 'a1007479270'
-	list peeradd 'wss://easytier.114488.xyz/'
+	list peeradd 'wss://easytier.114488.xyz'
