@@ -62,6 +62,12 @@ mv package/easytier-src/easytier package/easytier
 mv package/easytier-src/luci-app-easytier package/luci-app-easytier
 rm -rf package/easytier-src
 
+# 集成 Tailscale LuCI 管理界面（tailscale 本体使用 ImmortalWrt 官方源，清理第三方 feed 同名面板避免冲突）。
+rm -rf feeds/kenzo/luci-app-tailscale feeds/small/luci-app-tailscale
+rm -rf package/feeds/kenzo/luci-app-tailscale package/feeds/small/luci-app-tailscale
+rm -rf package/luci-app-tailscale
+git clone --depth=1 https://github.com/asvow/luci-app-tailscale.git package/luci-app-tailscale
+
 # 集成 GitHub Releases 固件更新检测插件 ghfu（默认仓库在 files/etc/config/ghfu 预置）。
 rm -rf package/ghfu-src package/luci-app-ghfu
 git clone --depth=1 https://github.com/smallprogram/openwrt-ghfu.git package/ghfu-src
@@ -81,6 +87,7 @@ for dir in \
   package/timecontrol/luci-app-timecontrol \
   package/easytier \
   package/luci-app-easytier \
+  package/luci-app-tailscale \
   package/luci-app-ghfu; do
   if [ ! -d "$dir" ]; then
     echo "Missing expected package directory: $dir"
